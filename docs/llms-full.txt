@@ -1,0 +1,99 @@
+# Astral MCP — Full Context Reference
+
+Parent lab: https://delx.ai/
+Publisher: Delx — https://delx.ai/
+Delx platform map: https://delx.ai/platform
+Property boundary: This property is Astral MCP (open-source, local-first astrology computation). It is not Delx Commerce and not Protocol recovery.
+Canonical site: https://astral.delx.ai/
+Package: astral-mcp@0.3.2 (MIT) · https://www.npmjs.com/package/astral-mcp
+MCP Registry name: io.github.davidmosiah/astral-mcp
+Repository: https://github.com/davidmosiah/astral-mcp
+MCP Server Card: https://astral.delx.ai/.well-known/mcp/server-card.json
+Summary index: https://astral.delx.ai/llms.txt
+Agent entry points: https://astral.delx.ai/agents.txt
+Integration skill: https://astral.delx.ai/skill.md
+Direct answers: https://astral.delx.ai/answers.txt
+Last updated: 2026-12-01
+
+## Executive Summary
+
+Astral MCP is a local-first, stateless Model Context Protocol (MCP) server and CLI skill layer that computes precision-audited natal charts, current transits, synastry comparisons, and moon phases for AI agents. Every chart computed by the primary ephemeris (`circular-natal-horoscope-js`) is independently re-derived planet by planet with a second engine (`astronomy-engine`). Charts are marked `verified` only when every planet agrees within tight angular tolerance and lands in the same zodiac sign; any disagreement is explicitly flagged `review`.
+
+No API key, OAuth flow, account, or hosted database is required. Everything except optional birthplace geocoding (`astral_search_birthplace`, which sends only the place-name string to OpenStreetMap Nominatim) runs completely locally and offline.
+
+## Installation & Runtime Modes
+
+### Stdio MCP (default — Claude Desktop, Cursor, Hermes, OpenClaw)
+```json
+{
+  "mcpServers": {
+    "astral": {
+      "command": "npx",
+      "args": ["-y", "astral-mcp"]
+    }
+  }
+}
+```
+
+### Direct CLI & Streamable HTTP
+```bash
+npx -y astral-mcp                              # stdio MCP server (default)
+ASTRAL_MCP_TRANSPORT=http npx -y astral-mcp    # streamable HTTP on 127.0.0.1:3000
+npx -y astral-mcp call astral_moon_phase '{}'  # direct CLI skill invocation
+```
+
+Environment variables (for HTTP mode):
+- `ASTRAL_MCP_TRANSPORT`: `stdio` (default) or `http`
+- `ASTRAL_MCP_HOST`: bind host for HTTP mode (default `127.0.0.1`)
+- `ASTRAL_MCP_PORT`: bind port for HTTP mode (default `3000`)
+- `ASTRAL_MCP_ALLOWED_ORIGIN`: allowed CORS origin for HTTP mode
+
+An Agent Plugins package for Hermes Agent is included under `agent-plugin/` in the repository.
+
+## Complete Tool Reference (10 Tools)
+
+Recommended first-run sequence:
+1. `astral_capabilities` — Inspect supported house systems, zodiacs, bodies, aspects, and limits.
+2. `astral_agent_manifest` — Inspect installation and safe usage rules for autonomous agents.
+3. `astral_search_birthplace` — Geocode a city/place string to latitude, longitude, and IANA birthplace timezone via OpenStreetMap Nominatim (respect 1 req/sec Nominatim policy).
+4. `astral_compute_natal_chart` — Compute planets, houses, aspects, signature, and per-planet dual-engine precision audit.
+5. `astral_current_transits` — Compute current and upcoming transits to a natal chart plus moon phase.
+6. `astral_synastry` — Compare two charts across harmony, chemistry, communication, and growth dimensions.
+7. `astral_moon_phase` — Compute moon phase, zodiac sign, and illumination for any date (no birth data required).
+8. `astral_demo` — Return a worked Greenwich Y2K noon chart and exact `astral_compute_natal_chart` input shape with zero user data.
+9. `astral_data_inventory` — Return data domains and recommended entry tools.
+10. `astral_connection_status` — Run a self-test chart + dual-engine precision audit health check.
+
+### Parameters & Technical Specifications
+- **House systems:** `placidus`, `koch`, `campanus`, `regiomontanus`, `topocentric`, `equal-house`, `whole-sign`.
+- **Zodiacs:** `tropical`, `sidereal`.
+- **Verbosity (`privacy_mode`):** `full` (default, ~6.9 KB with full audit), `structured`, `summary` (~1.2 KB).
+- **Timezone rule:** Pass the **birthplace** IANA timezone at birth (returned by `astral_search_birthplace`), not the caller's local timezone.
+- **Unknown birth time:** `birth_time` is optional; when omitted, noon is assumed, so planet signs remain accurate while the Ascendant and houses are unreliable.
+- **Not included yet:** lunar nodes, Chiron, asteroids, fixed stars, minor aspects.
+
+## Canonical Guides
+
+### 1. What Is an Astrology MCP Server?
+- HTML: https://astral.delx.ai/guides/what-is-an-astrology-mcp-server
+- Markdown: https://astral.delx.ai/guides/what-is-an-astrology-mcp-server.md
+- Direct answer: An astrology MCP server connects an AI model to deterministic astronomical computation over the Model Context Protocol. The server computes structured positions, houses, aspects, and dual-engine precision audits; the calling LLM writes any narrative interpretation. Birth data is not persisted, and flagged mismatches (`review`) are surfaced rather than silently accepted.
+
+### 2. How to Generate a Natal Chart with MCP
+- HTML: https://astral.delx.ai/guides/how-to-generate-a-natal-chart-with-mcp
+- Markdown: https://astral.delx.ai/guides/how-to-generate-a-natal-chart-with-mcp.md
+- Direct answer: Call `astral_capabilities`, resolve birthplace coordinates and IANA timezone via `astral_search_birthplace`, then call `astral_compute_natal_chart` with `verify_precision: true` and an appropriate `privacy_mode`. Inspect `precision_audit.status` before presenting placements. If birth time is unknown, disclose that noon is assumed and Ascendant/houses are unreliable.
+
+### 3. How to Protect Birth Data in Astrology Agent Workflows
+- HTML: https://astral.delx.ai/guides/how-to-protect-birth-data-in-astrology-agent-workflows
+- Markdown: https://astral.delx.ai/guides/how-to-protect-birth-data-in-astrology-agent-workflows.md
+- Direct answer: Minimize and avoid persisting raw birth data in agent memory or logs. Astral MCP is stateless and computes charts locally; the only optional network egress is `astral_search_birthplace`, which sends only the place-name string to OpenStreetMap Nominatim (never date, time, or person name). Use `privacy_mode=summary` to reduce payload detail, recognizing it reduces output verbosity and is not a privacy certification.
+
+## Direct Q&A
+
+- **Q: What does the precision audit prove?**
+  A: Computational agreement between the primary ephemeris (`circular-natal-horoscope-js`) and the independent verifier (`astronomy-engine`). Across a built-in 1945–2010 multi-timezone suite, worst cross-engine disagreement is under 0.01 degrees. It does not validate astrology or model interpretation.
+- **Q: Is Astral MCP medical, psychological, legal, or financial advice?**
+  A: No. Astral MCP returns structured astrology data only.
+- **Q: How does Astral MCP relate to Delx and Alkhemia?**
+  A: Astral MCP is published by Delx (https://delx.ai/) as an independent open-source astrology MCP server whose calculation engine was ported from Alkhemia (https://alkhemia.app). It is separate from Delx Protocol (agent recovery/continuity) and Delx Commerce (paid x402 APIs). See https://delx.ai/platform.

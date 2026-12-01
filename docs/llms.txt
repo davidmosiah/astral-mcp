@@ -5,13 +5,15 @@ This property is Astral MCP. It is not Delx Commerce and not Protocol recovery.
 > Local-first, precision-audited MCP server that gives AI agents real astrology: natal charts, transits, synastry and moon phases. Stateless — no API key, no OAuth, no account.
 
 Primary URL: https://astral.delx.ai/
+Full context reference: https://astral.delx.ai/llms-full.txt
+MCP Server Card: https://astral.delx.ai/.well-known/mcp/server-card.json
 Agent entry points: https://astral.delx.ai/agents.txt
 Integration skill: https://astral.delx.ai/skill.md
 Direct answers: https://astral.delx.ai/answers.txt
 Delx ecosystem: https://delx.ai/
 Publisher: Delx — https://delx.ai/
 Delx platform map: https://delx.ai/platform
-Updated: 2026-08-12
+Updated: 2026-12-01
 GitHub: https://github.com/davidmosiah/astral-mcp
 npm: https://www.npmjs.com/package/astral-mcp
 Canonical guide: https://astral.delx.ai/guides/what-is-an-astrology-mcp-server
