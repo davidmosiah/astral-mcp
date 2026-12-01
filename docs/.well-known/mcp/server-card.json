@@ -1,0 +1,63 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/draft/server-card.schema.json",
+  "serverInfo": {
+    "name": "io.github.davidmosiah/astral-mcp",
+    "title": "Astral MCP",
+    "version": "0.3.2"
+  },
+  "description": "Local-first, precision-audited astrology MCP server for AI agents: natal charts, current transits, synastry and moon phases. Dual-engine ephemeris cross-check, stateless, no API key, no account.",
+  "homepage": "https://astral.delx.ai/",
+  "documentation": "https://astral.delx.ai/guides/what-is-an-astrology-mcp-server",
+  "publisher": {
+    "name": "Delx",
+    "url": "https://delx.ai/",
+    "platformMap": "https://delx.ai/platform"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "transport": {
+    "type": "stdio",
+    "command": "npx",
+    "args": ["-y", "astral-mcp"],
+    "optionalHttp": {
+      "env": "ASTRAL_MCP_TRANSPORT=http",
+      "defaultHost": "127.0.0.1",
+      "defaultPort": 3000
+    }
+  },
+  "capabilities": {
+    "tools": true,
+    "prompts": false,
+    "resources": false,
+    "logging": false
+  },
+  "tools": [
+    "astral_capabilities",
+    "astral_data_inventory",
+    "astral_agent_manifest",
+    "astral_connection_status",
+    "astral_demo",
+    "astral_search_birthplace",
+    "astral_compute_natal_chart",
+    "astral_current_transits",
+    "astral_synastry",
+    "astral_moon_phase"
+  ],
+  "security": {
+    "persistence": "Stateless. No birth data, credentials or reading history are persisted.",
+    "network": "Offline by default. Optional astral_search_birthplace sends only the place-name string to OpenStreetMap Nominatim.",
+    "boundaries": "Structured astrology computation only; not medical, psychological, legal or financial advice. Not Delx Commerce and not Protocol recovery."
+  },
+  "links": {
+    "llms": "https://astral.delx.ai/llms.txt",
+    "llmsFull": "https://astral.delx.ai/llms-full.txt",
+    "agents": "https://astral.delx.ai/agents.txt",
+    "skill": "https://astral.delx.ai/skill.md",
+    "answers": "https://astral.delx.ai/answers.txt",
+    "registryManifest": "https://astral.delx.ai/server.json",
+    "npm": "https://www.npmjs.com/package/astral-mcp",
+    "repository": "https://github.com/davidmosiah/astral-mcp"
+  }
+}

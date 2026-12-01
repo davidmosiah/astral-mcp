@@ -15,13 +15,18 @@ const markdown = read(`docs/${slug}.md`);
 const home = read("docs/index.html");
 const sitemap = read("docs/sitemap.xml");
 const docsLlms = read("docs/llms.txt");
+const docsLlmsFull = read("docs/llms-full.txt");
 const packageLlms = read("llms.txt");
+const robots = read("docs/robots.txt");
 const agents = read("docs/agents.txt");
 const skill = read("docs/skill.md");
 const answers = read("docs/answers.txt");
 const docsServer = read("docs/server.json");
 const packageServer = read("server.json");
+const mcpServerCard = JSON.parse(read("docs/.well-known/mcp/server-card.json"));
+const pkg = JSON.parse(read("package.json"));
 const vercel = read("vercel.json");
+JSON.parse(vercel);
 const readme = read("README.md");
 const siteCss = read("docs/assets/site.css");
 
@@ -50,9 +55,43 @@ assert.match(answers, /Q: Does Astral MCP store birth data\?/);
 assert.match(answers, /Q: What does the precision audit prove\?/);
 assert.deepEqual(JSON.parse(docsServer), JSON.parse(packageServer), "hosted server manifest must match the package manifest");
 assert.match(agents, /https:\/\/astral\.delx\.ai\/server\.json/);
-assert.match(sitemap, /https:\/\/astral\.delx\.ai\/server\.json/);
-for (const alias of ["agents.txt", "skill.md", "answers.txt"]) {
-  assert.ok(sitemap.includes(`https://astral.delx.ai/${alias}`), `${alias} must be in the sitemap`);
+assert.match(agents, /https:\/\/astral\.delx\.ai\/llms-full\.txt/);
+assert.match(agents, /https:\/\/astral\.delx\.ai\/\.well-known\/mcp\/server-card\.json/);
+assert.match(docsLlms, /https:\/\/astral\.delx\.ai\/llms-full\.txt/);
+assert.match(docsLlmsFull, /https:\/\/delx\.ai\/platform/);
+assert.match(docsLlmsFull, /astral_compute_natal_chart/);
+assert.match(docsLlmsFull, /not Delx Commerce and not Protocol recovery/i);
+assert.equal(mcpServerCard.serverInfo.version, pkg.version, "MCP server card version must match package.json");
+assert.equal(mcpServerCard.serverInfo.name, pkg.mcpName, "MCP server card name must match package.json mcpName");
+assert.equal(mcpServerCard.tools.length, 10, "MCP server card must list all 10 tools");
+assert.equal(mcpServerCard.links.llmsFull, "https://astral.delx.ai/llms-full.txt");
+assert.match(vercel, /Content-Signal/);
+assert.match(vercel, /server-card/);
+
+for (const bot of [
+  "Googlebot",
+  "Bingbot",
+  "Applebot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Claude-SearchBot",
+  "Claude-User",
+  "DuckAssistBot",
+  "GPTBot",
+  "ClaudeBot",
+  "Google-Extended",
+  "Applebot-Extended",
+]) {
+  assert.match(robots, new RegExp(`User-agent: ${bot}`), `docs/robots.txt must allow ${bot}`);
+}
+assert.match(robots, /Content-Signal:/);
+
+assert.match(sitemap, /<lastmod>2026-12-01<\/lastmod>/);
+assert.doesNotMatch(sitemap, /2026-08-/);
+for (const nonHtml of ["llms.txt", "agents.txt", "skill.md", "answers.txt", "server.json"]) {
+  assert.ok(!sitemap.includes(`https://astral.delx.ai/${nonHtml}`), `${nonHtml} must not pollute HTML sitemap.xml`);
 }
 
 assert.match(html, /<title>What Is an Astrology MCP Server\?/);

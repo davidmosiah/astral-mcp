@@ -4,7 +4,34 @@
     { "src": "docs/**/*", "use": "@vercel/static" }
   ],
   "routes": [
-    { "src": "/", "dest": "/docs/index.html" },
+    {
+      "src": "/(.*)",
+      "headers": {
+        "Content-Signal": "search=yes, ai-input=yes, ai-train=yes"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/$",
+      "headers": {
+        "Link": "</llms.txt>; rel=\"alternate\"; type=\"text/plain\"; title=\"LLM summary\", </llms-full.txt>; rel=\"alternate\"; type=\"text/plain\"; title=\"Full LLM context\", </.well-known/mcp/server-card.json>; rel=\"http://modelcontextprotocol.io/server-card\"; type=\"application/json\", </agents.txt>; rel=\"service-doc\"; type=\"text/plain\", </skill.md>; rel=\"service-doc\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+      },
+      "dest": "/docs/index.html"
+    },
+    {
+      "src": "^/\\.well-known/mcp\\.json$",
+      "headers": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "dest": "/docs/.well-known/mcp/server-card.json"
+    },
+    {
+      "src": "^/\\.well-known/mcp/server-card\\.json$",
+      "headers": {
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "dest": "/docs/.well-known/mcp/server-card.json"
+    },
     { "src": "/guides/what-is-an-astrology-mcp-server", "dest": "/docs/guides/what-is-an-astrology-mcp-server.html" },
     { "src": "/guides/how-to-generate-a-natal-chart-with-mcp", "dest": "/docs/guides/how-to-generate-a-natal-chart-with-mcp.html" },
     { "src": "/guides/how-to-protect-birth-data-in-astrology-agent-workflows", "dest": "/docs/guides/how-to-protect-birth-data-in-astrology-agent-workflows.html" },

@@ -2,9 +2,11 @@
 
 HOME https://astral.delx.ai/
 LLMS https://astral.delx.ai/llms.txt
+LLMS_FULL https://astral.delx.ai/llms-full.txt
 SKILL https://astral.delx.ai/skill.md
 ANSWERS https://astral.delx.ai/answers.txt
 SITEMAP https://astral.delx.ai/sitemap.xml
+MCP_SERVER_CARD https://astral.delx.ai/.well-known/mcp/server-card.json
 SERVER_CARD https://astral.delx.ai/server.json
 PACKAGE https://www.npmjs.com/package/astral-mcp
 REPOSITORY https://github.com/davidmosiah/astral-mcp
