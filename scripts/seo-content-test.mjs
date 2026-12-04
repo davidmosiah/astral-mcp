@@ -67,6 +67,19 @@ assert.equal(mcpServerCard.tools.length, 10, "MCP server card must list all 10 t
 assert.equal(mcpServerCard.links.llmsFull, "https://astral.delx.ai/llms-full.txt");
 assert.match(vercel, /Content-Signal/);
 assert.match(vercel, /server-card/);
+const vercelJson = JSON.parse(vercel);
+assert.ok(
+  vercelJson.routes.some(
+    (route) =>
+      route.headers?.["X-Robots-Tag"] === "noindex, nofollow" &&
+      route.has?.some((cond) => cond.type === "host" && cond.value.includes("vercel\\.app")),
+  ),
+  "vercel.json must apply X-Robots-Tag: noindex, nofollow on *.vercel.app mirror hosts",
+);
+const homeH1Match = home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+assert.ok(homeH1Match, "docs/index.html must contain an H1");
+const homeH1Text = homeH1Match[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+assert.equal(homeH1Text, "Real astrology your AI can trust.", "homepage H1 must preserve space between spans");
 
 for (const bot of [
   "Googlebot",

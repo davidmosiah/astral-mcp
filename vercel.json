@@ -6,6 +6,19 @@
   "routes": [
     {
       "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^.+\\.vercel\\.app$"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
       "headers": {
         "Content-Signal": "search=yes, ai-input=yes, ai-train=yes"
       },
