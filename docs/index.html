@@ -8,6 +8,7 @@
   <meta name="author" content="David Mosiah">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="keywords" content="Astral MCP, astrology MCP, natal chart API, Model Context Protocol, AI agents, Claude Desktop, Cursor, Hermes, ephemeris, transits, synastry, moon phase, birth chart">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070A1C">
   <meta property="og:title" content="Astral MCP - Precision-audited astrology for AI agents">
   <meta property="og:description" content="Natal charts, transits, synastry and moon phases for AI agents. Every chart cross-checked by two ephemerides. Local-first, no API key, no account.">
@@ -160,7 +161,7 @@
   <div class="stage-light stage-light-b" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Astral MCP home">
+    <a class="brand" href="#top">
       <span class="brand-mark" aria-hidden="true"></span>
       <span>
         <strong>Astral MCP</strong>
@@ -205,7 +206,7 @@
       </div>
 
       <aside class="cinema-card" aria-label="Cinematic Astral MCP natal chart illustration" data-reveal>
-        <img src="assets/hero-cinematic.svg" alt="Interface card showing a natal chart wheel for 23 Feb 1989 with a dual-engine precision audit returning a verified status" width="980" height="1040">
+        <img src="assets/hero-cinematic.svg" alt="Interface card showing a natal chart wheel for 23 Feb 1989 with a dual-engine precision audit returning a verified status" width="980" height="1040" fetchpriority="high" decoding="async">
       </aside>
     </section>
 
@@ -352,7 +353,7 @@
         </div>
       </div>
       <figure class="architecture-visual" data-reveal>
-        <img src="assets/dual-engine.svg" alt="Diagram: birth data flows into a primary ephemeris and a verifier ephemeris; the cross-check returns a verified chart or flags it for review" width="900" height="620">
+        <img src="assets/dual-engine.svg" alt="Diagram: birth data flows into a primary ephemeris and a verifier ephemeris; the cross-check returns a verified chart or flags it for review" width="900" height="620" loading="lazy" decoding="async">
       </figure>
     </section>
 
@@ -431,14 +432,14 @@ ASTRAL_MCP_TRANSPORT=http npx -y astral-mcp    # streamable HTTP on 127.0.0.1:30
           <div class="setup-topline">Step 2</div>
           <h3>Add the MCP config to your client</h3>
           <p>Use it with Claude Desktop, Cursor, Windsurf, Hermes, OpenClaw or any client that supports MCP over stdio.</p>
-          <div class="client-pills" role="list" aria-label="Supported clients">
-            <span>Claude</span>
-            <span>Cursor</span>
-            <span>Windsurf</span>
-            <span>Hermes</span>
-            <span>OpenClaw</span>
-            <span>Generic MCP</span>
-          </div>
+          <ul class="client-pills" aria-label="Supported clients">
+            <li>Claude</li>
+            <li>Cursor</li>
+            <li>Windsurf</li>
+            <li>Hermes</li>
+            <li>OpenClaw</li>
+            <li>Generic MCP</li>
+          </ul>
           <div class="terminal">
             <button type="button" data-copy='{
   "mcpServers": {

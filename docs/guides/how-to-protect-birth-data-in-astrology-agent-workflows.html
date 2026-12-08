@@ -8,6 +8,7 @@
   <meta name="author" content="David Mosiah">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="keywords" content="astrology MCP privacy, birth data AI agent, natal chart privacy, local-first astrology, MCP security">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070A1C">
   <meta property="og:title" content="How to Protect Birth Data in Astrology Agent Workflows">
   <meta property="og:description" content="Minimize birth data, compute locally, constrain optional place lookup and keep privacy claims bounded in an astrology agent workflow.">
@@ -92,7 +93,7 @@
   <div class="stage-light stage-light-b" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="/" aria-label="Astral MCP home"><span class="brand-mark" aria-hidden="true"></span><span><strong>Astral MCP</strong><small>Astrology for AI agents</small></span></a>
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span><strong>Astral MCP</strong> <small>Astrology for AI agents</small></span></a>
     <nav class="nav article-nav" aria-label="Guide navigation"><a href="#answer">Answer</a><a href="#workflow">Workflow</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a class="nav-pill" href="/">Explore Astral MCP</a></nav>
   </header>
 
@@ -151,7 +152,7 @@
 
       <section class="article-section split-section" id="limits">
         <div><p class="eyebrow">Do not overclaim</p><h2>Implementation boundaries are not certification.</h2><p>“Stateless” describes Astral MCP's process and storage behavior. It does not certify the MCP client, model provider, proxy, logs, backups or downstream analytics.</p><p>Likewise, a <code>verified</code> result means two computational paths agreed within tolerance. It does not validate astrology or make the output scientific, medical, legal or psychological advice.</p><p class="boundary-note">This guide is not a privacy certification, legal opinion or substitute for a threat model and data-retention review of your complete deployment.</p></div>
-        <figure class="article-figure"><img src="/assets/dual-engine.svg" alt="Birth data enters a local chart engine and returns a bounded structured result while an optional place lookup is kept explicit" width="900" height="620"><figcaption>Make the network boundary and the interpretation boundary visible.</figcaption></figure>
+        <figure class="article-figure"><img src="/assets/dual-engine.svg" alt="Birth data enters a local chart engine and returns a bounded structured result while an optional place lookup is kept explicit" width="900" height="620" loading="lazy" decoding="async"><figcaption>Make the network boundary and the interpretation boundary visible.</figcaption></figure>
       </section>
 
       <section class="article-section" id="review">
