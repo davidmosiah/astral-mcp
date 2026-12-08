@@ -8,6 +8,7 @@
   <meta name="author" content="David Mosiah">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="keywords" content="natal chart MCP, birth chart MCP server, generate natal chart AI agent, astrology MCP workflow, Astral MCP">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070A1C">
   <meta property="og:title" content="How to Generate a Natal Chart with MCP">
   <meta property="og:description" content="A practical, bounded workflow for birthplace resolution, precision-audited chart computation and model explanation.">
@@ -95,7 +96,7 @@
   <div class="stage-light stage-light-b" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="/" aria-label="Astral MCP home"><span class="brand-mark" aria-hidden="true"></span><span><strong>Astral MCP</strong><small>Astrology for AI agents</small></span></a>
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span><strong>Astral MCP</strong> <small>Astrology for AI agents</small></span></a>
     <nav class="nav article-nav" aria-label="Guide navigation"><a href="#answer">Answer</a><a href="#workflow">Workflow</a><a href="#precision">Precision</a><a href="#faq">FAQ</a><a class="nav-pill" href="/">Explore Astral MCP</a></nav>
   </header>
 
@@ -157,7 +158,7 @@
 
       <section class="article-section split-section" id="precision">
         <div><p class="eyebrow">Precision boundary</p><h2>Verified means computational agreement.</h2><p>Astral MCP computes the chart with its primary engine and independently re-derives planetary longitudes with <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>. Checked placements must agree within tolerance and remain in the same sign for a <code>verified</code> result.</p><p>A disagreement becomes <code>review</code> instead of being silently accepted.</p><p class="boundary-note">The audit measures computational agreement. It does not validate astrology, prove an interpretation or turn a reading into scientific or predictive fact.</p></div>
-        <figure class="article-figure"><img src="/assets/dual-engine.svg" alt="Birth data enters a primary chart engine and an independent verifier before the result receives verified or review status" width="900" height="620"><figcaption>Verification belongs to the calculated positions, not to interpretive claims.</figcaption></figure>
+        <figure class="article-figure"><img src="/assets/dual-engine.svg" alt="Birth data enters a primary chart engine and an independent verifier before the result receives verified or review status" width="900" height="620" loading="lazy" decoding="async"><figcaption>Verification belongs to the calculated positions, not to interpretive claims.</figcaption></figure>
       </section>
 
       <section class="article-section" id="birth-time">
